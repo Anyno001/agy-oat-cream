@@ -13,6 +13,7 @@
   const PAPERBOOK_BG_URL = 'https://youshop.mutoyo.top/autoupload/mbc8m/20261129/ncIe/1086X1930/retouch_2026112918593093.jpg';
 
   const UTOPIA_LACE_SVG = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='9' viewBox='0 0 36 9'%3E%3Cpath d='M0 0 Q9 8.5 18 0 Q27 8.5 36 0' fill='none' stroke='%2384A9DC' stroke-opacity='0.34' stroke-width='1.1'/%3E%3Ccircle cx='9' cy='4.2' r='1.1' fill='%23E7B8C8' fill-opacity='0.55'/%3E%3Ccircle cx='27' cy='4.2' r='1.1' fill='%23A8C3EC' fill-opacity='0.55'/%3E%3C/svg%3E\")";
+  const RACCOON_LACE_SVG = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='11' viewBox='0 0 44 11'%3E%3Cpath d='M0 0 Q11 9.5 22 0 Q33 9.5 44 0' fill='none' stroke='%232D3138' stroke-opacity='0.24' stroke-width='1.1'/%3E%3Ccircle cx='11' cy='5.6' r='1.15' fill='%232D3138' fill-opacity='0.38'/%3E%3Ccircle cx='9.3' cy='3.6' r='0.55' fill='%232D3138' fill-opacity='0.38'/%3E%3Ccircle cx='11' cy='3.1' r='0.55' fill='%232D3138' fill-opacity='0.38'/%3E%3Ccircle cx='12.7' cy='3.6' r='0.55' fill='%232D3138' fill-opacity='0.38'/%3E%3Ccircle cx='33' cy='4.4' r='1.05' fill='%237B5EA7' fill-opacity='0.52'/%3E%3Ccircle cx='31.6' cy='5.6' r='0.85' fill='%237B5EA7' fill-opacity='0.44'/%3E%3Ccircle cx='34.4' cy='5.6' r='0.85' fill='%237B5EA7' fill-opacity='0.44'/%3E%3C/svg%3E\")";
   const PARCHMENT_FILIGREE_SVG = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='8' viewBox='0 0 48 8'%3E%3Cpath d='M0 4 H18 M30 4 H48' stroke='%23B89B4C' stroke-opacity='0.34' stroke-width='0.9'/%3E%3Cpath d='M24 1.3 L27.3 4 L24 6.7 L20.7 4 Z' fill='none' stroke='%23B89B4C' stroke-opacity='0.48' stroke-width='0.9'/%3E%3Ccircle cx='24' cy='4' r='0.95' fill='%23A84232' fill-opacity='0.58'/%3E%3C/svg%3E\")";
 
   // =========================================================
@@ -296,7 +297,7 @@
       dialogueAlt: '#388777',
       dialogueAltQuote: 'rgba(56, 135, 119, 0.56)',
       stripes: false,
-      lace: false,
+      lace: 'raccoon',
       trpgDecor: ''
     },
     grapefruit: {
@@ -614,6 +615,7 @@
       `
       : '';
 
+    const laceSvg = t.lace === 'raccoon' ? RACCOON_LACE_SVG : UTOPIA_LACE_SVG;
     const laceBorderCSS = t.lace
       ? `
         html[data-agy-oat-cream="on"] body::after {
@@ -622,10 +624,10 @@
           top: 40px;
           left: 0;
           right: 0;
-          height: 9px;
+          height: ${t.lace === 'raccoon' ? '11px' : '9px'};
           pointer-events: none;
           z-index: 99960;
-          background-image: ${UTOPIA_LACE_SVG};
+          background-image: ${laceSvg};
           background-repeat: repeat-x;
           background-position: top center;
           opacity: 0.88;
