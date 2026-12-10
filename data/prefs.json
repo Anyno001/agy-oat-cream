@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "zhEnabled": true,
+  "theme": "raccoon",
+  "composerStyle": "matte",
+  "dialogueHighlight": "theme",
+  "paragraphIndent": false,
+  "fontSize": 12.5,
+  "fontWeight": 400,
+  "lineHeight": 1.78,
+  "paragraphGap": 1.1,
+  "fontEn": "",
+  "fontZh": "",
+  "customBgPath": "",
+  "customHeaderPath": "",
+  "veilOpacity": 0.12,
+  "sidebarOpacity": 0.74,
+  "rightSidebarOpacity": 0.74,
+  "paperGrain": true,
+  "showFab": true,
+  "fabTop": 905,
+  "veilLevel": "clear"
+}

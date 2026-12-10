@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "agy-oat-cream-host": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/src/mcp-host.mjs"
+      ]
+    }
+  }
+}

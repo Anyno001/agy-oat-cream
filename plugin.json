@@ -1,0 +1,8 @@
+{
+  "name": "agy-oat-cream",
+  "displayName": "燕麦阅读皮肤与汉化",
+  "version": "1.2.0",
+  "description": "随 Antigravity 自动启停的桌面端阅读皮肤与中文汉化插件（0 工具、0 Token 占用）：内置燕麦鼠尾草、雾夜冷灰、少女乌托邦、纸书黄页、暖黄手记、烛火暗金、小浣熊、西柚气泡、黑丝绒九套主题，支持本机中英文分字体切换、本地壁纸路径读取与通透度调节、纸书排版、台词高亮、MCP 面板主题同步及桌面端 UI 英文汉化。",
+  "logo": "assets/logo.svg",
+  "author": "local"
+}
