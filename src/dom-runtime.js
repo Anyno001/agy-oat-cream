@@ -775,20 +775,20 @@
           z-index: 1 !important;
           background: transparent !important;
         }
-        html[data-agy-oat-cream="on"] main,
+        html[data-agy-oat-cream="on"] main:not([role="dialog"], [role="alertdialog"], [aria-modal="true"], [role="dialog"] *, [role="alertdialog"] *, [aria-modal="true"] *),
         html[data-agy-oat-cream="on"] [data-testid="conversation-view"],
-        html[data-agy-oat-cream="on"] .bg-background,
-        html[data-agy-oat-cream="on"] .bg-shell,
-        html[data-agy-oat-cream="on"] .bg-content,
-        html[data-agy-oat-cream="on"] [class*="bg-background"],
-        html[data-agy-oat-cream="on"] [class*="bg-shell"],
-        html[data-agy-oat-cream="on"] [class*="bg-content"] {
+        html[data-agy-oat-cream="on"] .bg-background:not([role="dialog"], [role="alertdialog"], [aria-modal="true"], [role="dialog"] *, [role="alertdialog"] *, [aria-modal="true"] *),
+        html[data-agy-oat-cream="on"] .bg-shell:not([role="dialog"], [role="alertdialog"], [aria-modal="true"], [role="dialog"] *, [role="alertdialog"] *, [aria-modal="true"] *),
+        html[data-agy-oat-cream="on"] .bg-content:not([role="dialog"], [role="alertdialog"], [aria-modal="true"], [role="dialog"] *, [role="alertdialog"] *, [aria-modal="true"] *),
+        html[data-agy-oat-cream="on"] [class*="bg-background"]:not([role="dialog"], [role="alertdialog"], [aria-modal="true"], [role="dialog"] *, [role="alertdialog"] *, [aria-modal="true"] *),
+        html[data-agy-oat-cream="on"] [class*="bg-shell"]:not([role="dialog"], [role="alertdialog"], [aria-modal="true"], [role="dialog"] *, [role="alertdialog"] *, [aria-modal="true"] *),
+        html[data-agy-oat-cream="on"] [class*="bg-content"]:not([role="dialog"], [role="alertdialog"], [aria-modal="true"], [role="dialog"] *, [role="alertdialog"] *, [aria-modal="true"] *) {
           background-color: transparent !important;
         }
-        html[data-agy-oat-cream="on"] [data-testid="sidebar"],
-        html[data-agy-oat-cream="on"] aside,
-        html[data-agy-oat-cream="on"] header,
-        html[data-agy-oat-cream="on"] [role="banner"],
+        html[data-agy-oat-cream="on"] [data-testid="sidebar"]:not([role="dialog"] *, [role="alertdialog"] *, [aria-modal="true"] *),
+        html[data-agy-oat-cream="on"] aside:not([role="dialog"] *, [role="alertdialog"] *, [aria-modal="true"] *),
+        html[data-agy-oat-cream="on"] header:not([role="dialog"] *, [role="alertdialog"] *, [aria-modal="true"] *),
+        html[data-agy-oat-cream="on"] [role="banner"]:not([role="dialog"] *, [role="alertdialog"] *, [aria-modal="true"] *),
         html[data-agy-oat-cream="on"] [data-agy-oat-side="left"],
         html[data-agy-oat-cream="on"] [data-agy-oat-side="left"].bg-background,
         html[data-agy-oat-cream="on"] [data-agy-oat-side="left"].bg-shell,
@@ -999,6 +999,24 @@
       html[data-agy-oat-cream="on"] [role="listbox"],
       html[data-agy-oat-cream="on"] [data-radix-popper-content-wrapper] > div {
         background: ${t.popover} !important;
+        box-shadow: ${t.panelShadow} !important;
+        border: none !important;
+      }
+
+      /* 弹窗与设置窗口底色保护：自定义壁纸或侧栏透明时，弹窗保持实体底色 */
+      html[data-agy-oat-cream="on"] [role="dialog"],
+      html[data-agy-oat-cream="on"] [role="alertdialog"],
+      html[data-agy-oat-cream="on"] [aria-modal="true"] {
+        --background: ${t.popover} !important;
+        --content: ${t.popover} !important;
+        --shell: ${t.popover} !important;
+        --body-background: ${t.popover} !important;
+        --sidebar: ${t.sidebar} !important;
+        --onyx-frame: ${t.sidebar} !important;
+      }
+      html[data-agy-oat-cream="on"] [role="dialog"],
+      html[data-agy-oat-cream="on"] [role="alertdialog"] {
+        background-color: ${t.popover} !important;
         box-shadow: ${t.panelShadow} !important;
         border: none !important;
       }
